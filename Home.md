@@ -1,3 +1,5 @@
+原文见：[实验指导](https://www.zybuluo.com/yqekzb/note/1757165)
+
 # 实验指导
 
 ---
