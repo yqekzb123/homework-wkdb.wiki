@@ -1,14 +1,11 @@
-Welcome to the homework-wkdb wiki!
 # 实验指导
-
-标签（空格分隔）： 数据库 实验指导
 
 ---
 
 ## 实验系统介绍
 ### 架构介绍
 
-![image.png-90.3kB][1]
+![](http://static.zybuluo.com/yqekzb/mrlknoo1zcphtqyscid8ueab/image.png)
 
 系统架构如图所示，主要包括两大模块：
 
@@ -21,7 +18,7 @@ Welcome to the homework-wkdb wiki!
 
 ### 事务执行流程
 
-![image.png-31.5kB][2]
+![](http://static.zybuluo.com/yqekzb/j57qpwupcfhugfm884jl7ui2/image.png)
 
 一个事务的执行流程为：
 
@@ -66,7 +63,7 @@ make -j 4
 ### 正确性测试说明
 当进行正确性测试时，如果发现输出消息中存在`Abort`，则正确性测试通过。
 
-![image.png-50.4kB][3]
+![](http://static.zybuluo.com/yqekzb/nb6riy1xpu561it66z3yqqxc/image.png)
 
 ***
 ## 需要实现的接口和模块
@@ -104,7 +101,7 @@ class Access {
 ```
 TxnMgr类中也提供了几个函数，用来获取读写集。见178-182行。
 
-![image.png-32kB][4]
+![](http://static.zybuluo.com/yqekzb/d2sy55enxor6n086k36c92pm/image.png)
 
 ```
 access_get_original_row函数:获取读写集中某个操作的数据项原地址
