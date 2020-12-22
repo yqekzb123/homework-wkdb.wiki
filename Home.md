@@ -129,7 +129,7 @@ task_thread.cpp文件里是事务在工作线程中的执行逻辑，其中rtxn_
 **读写操作所在位置以及修改方法**
 实现读写操作，首先需要实现row_xxx.cpp文件，其中需要实现如下几个接口：
 ```
-Row_xxx::access(access_t type, TxnManager * txn); //用于真正执行读写操作，并且进行并发控制操作
+Row_xxx::access(access_t type, TxnMgr * txn); //用于真正执行读写操作，并且进行并发控制操作
 ```
 之后需要在row.cpp文件中的get_row函数中增加并发控制算法的读写操作。可以参考occ_template算法的实现：
 
@@ -171,8 +171,8 @@ Row_xxx::access(access_t type, TxnManager * txn); //用于真正执行读写操�
 
 这里推荐在row_xxx.cpp中实现`commit`和`abort`两种接口：
 ```
-Row_xxx::commit(access_t type, TxnManager * txn, row_t * data);
-Row_xxx::abort(access_t type, TxnManager * txn);
+Row_xxx::commit(access_t type, TxnMgr * txn, RowData * data);
+Row_xxx::abort(access_t type, TxnMgr * txn);
 ```
 #### 数据结构清理部分
 需要在上图的`commit`和`abort`函数中完成清理并发控制算法某些数据结构的工作。
@@ -184,6 +184,8 @@ Row_xxx::abort(access_t type, TxnManager * txn);
 
 ![image.png-66.2kB][12]
 
+### MVCC接口
+代码最新提交中已经增加了MVCC的接口，可以参考新添加的row_mvcc.h和row_mvcc.cpp。接口的具体介绍见row_mvcc.h的注释。
 
   [1]: http://static.zybuluo.com/yqekzb/mrlknoo1zcphtqyscid8ueab/image.png
   [2]: http://static.zybuluo.com/yqekzb/j57qpwupcfhugfm884jl7ui2/image.png
