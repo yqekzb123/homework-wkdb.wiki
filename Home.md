@@ -67,6 +67,40 @@ make -j 4
 
 ![](http://static.zybuluo.com/yqekzb/nb6riy1xpu561it66z3yqqxc/image.png)
 
+### DA正确性测试
+wkdb系统的正确性测试包括两个部分，一个是`TEST`测试负载，一个是`DA`测试负载，都需要测试通过。
+DA测试负载是在input.txt文件中提前规定好要执行的事务操作序列，将实际的执行序列打印到commit_history.txt文件中。通过对比commit_history.txt和给出的正确执行结果进行对比来验证正确性。
+
+#### DA测试负载使用
+修改config.h文件的如下参数
+``` C
+#define NODE_CNT 1
+#define THREAD_CNT 1   //DA负载要求单线程进行测试
+#define REM_THREAD_CNT 1
+#define SEND_THREAD_CNT 1
+
+#define CLIENT_NODE_CNT 1
+#define CLIENT_THREAD_CNT 1
+#define CLIENT_REM_THREAD_CNT 1
+#define CLIENT_SEND_THREAD_CNT 1
+
+#define WORKLOAD DA   //修改为DA测试负载
+```
+此外ifconfig.txt文件中，需要写明进行测试的机器ip。例子如下，同学们在148上进行测试时，需要修改ifconfig.txt为如下内容
+```
+10.77.110.148
+10.77.110.148
+```
+同学们在修改完毕上config.h和ifconfig.txt后即可进行测试。
+在代码根目录下，编译程序进行测试
+``` shell
+make deps
+make -j 4
+# 打开一个终端执行
+./rundb -nid0
+# 打开另一个终端执行下一句
+./runcl -nid1
+```
 ***
 ## 需要实现的接口和模块
 在本系统中实现一个并发控制算法，需要实现一套并发控制算法的数据结构和事务操作时的操作接口。
